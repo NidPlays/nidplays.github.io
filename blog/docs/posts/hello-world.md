@@ -42,7 +42,7 @@ git push   # CI builds and deploys the rest
 
 ## what's next
 
-More posts. In the meantime, check the [projects](/#projects) section of the
+More posts. In the meantime, check the [projects](/projects/) section of the
 portfolio, or say hi via [email](mailto:admin@nidish.xyz).
 
 ---

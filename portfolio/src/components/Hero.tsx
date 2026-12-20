@@ -41,7 +41,7 @@ export default function Hero() {
             <span className="prompt">nidish@portfolio:~$</span> ./explore.sh
           </p>
           <div className="hero-actions">
-            <a className="btn" href="/desktop/">
+            <a className="btn" href="/#resume" target="_top">
               <Monitor size={16} aria-hidden="true" /> launch desktop
             </a>
             <a className="btn primary" href="#projects">

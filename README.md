@@ -1,12 +1,16 @@
 # nidish — portfolio + blog
 
-Terminal-themed personal site, dark with a blue accent. Live at
+Desktop portfolio with a terminal, photo wallpapers and light and dark themes. Site URL
 <https://portfolio.nidish.xyz/>.
 
 | Path         | What                                         | Serves at |
 | ------------ | -------------------------------------------- | --------- |
 | `portfolio/` | React + Vite + TypeScript app (lucide icons) | `/`       |
 | `blog/`      | [Zensical](https://zensical.org) static blog | `/blog/`  |
+
+The homepage opens the welcome window and terminal. On a phone, choose an app from the dock. The first visit plays a skippable boot animation. Type `reboot` to replay it or `legacy` to open the original React site.
+
+Direct links include `/about/`, `/projects/`, `/experience/`, `/skills/`, `/photos/`, `/recruiter/` and `/resume/`. Vite generates the static app pages from `portfolio/apps.ts`. Edit `portfolio/src/profile.ts` for shared work history and skills.
 
 ## Development
 

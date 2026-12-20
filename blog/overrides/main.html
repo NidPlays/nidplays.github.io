@@ -13,15 +13,15 @@
 <script defer src="{{ 'javascripts/giscus.js' | url }}"></script>
 </head>
 <body class="{% if home %}home{% else %}reading{% endif %}">
-<header><a href="/">✿　nidish.xyz</a><a href="/desktop/#resume">Desktop</a><a href="/resume/">Résumé</a><a href="{{ 'feed.xml' | url }}">RSS</a><button id="theme">☾</button></header>
+<header><a href="/">✿　nidish.xyz</a><a href="/#resume">Desktop</a><a href="/resume/">Résumé</a><a href="{{ 'feed.xml' | url }}">RSS</a><button id="theme">☾</button></header>
 <main>
 {% if not page %}<section><h1>Page not found</h1><a href="/blog/">Back to File Explorer</a></section>{% else %}
 <div class="title"><b>{% if home %}▤　File Explorer{% else %}✎　Notepad{% endif %}</b>
-<a href="/desktop/#resume" title="Minimize to desktop" id="minimize">−</a>
+<a href="/#resume" title="Minimize to desktop" id="minimize">−</a>
 <button id="zen" title="Toggle focus mode">□</button>
-<a href="{% if home %}/desktop/#resume{% else %}{{ '.' | url }}{% endif %}" title="Close" id="close">×</a></div>
+<a href="{% if home %}/#resume{% else %}{{ '.' | url }}{% endif %}" title="Close" id="close">×</a></div>
 {% if home %}
-<div class="toolbar"><a href="/desktop/#resume">←　Desktop</a> / <b>Blog</b><input type="search" placeholder="Search posts…" aria-label="Search posts"></div>
+<div class="toolbar"><a href="/#resume">←　Desktop</a> / <b>Blog</b><input type="search" placeholder="Search posts…" aria-label="Search posts"></div>
 <div class="explorer">
 <aside><button data-view="all" class="active">▤　All posts</button><button data-view="saved">☆　Saved</button><button data-view="recent">◷　Recent</button><hr><small>FOLDERS</small><div id="folders"></div></aside>
 <section><h1>Field notes</h1><p>Code, cameras and the things I learn along the way.</p>
@@ -36,5 +36,5 @@
 <div class="comments">{% if page and page.meta %}{% include "partials/comments.html" %}{% endif %}</div>
 {% endif %}
 {% endif %}</main>
-<nav id="dock"><a href="/desktop/#resume">❯_ Terminal</a><a href="{{ '.' | url }}">▤ Blog</a><a href="mailto:admin@nidish.xyz">✉ Mail</a></nav>
+<nav id="dock"><a href="/#resume">❯_ Terminal</a><a href="{{ '.' | url }}">▤ Blog</a><a href="mailto:admin@nidish.xyz">✉ Mail</a></nav>
 </body></html>
