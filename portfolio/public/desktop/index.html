@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>nidish.xyz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #acbafe url(/img/DSCF0604.jpg) center/cover fixed;
+      color: #19162b;
+      font: 17px Arial;
+      overflow: hidden;
+    }
+    header,
+    nav,
+    article {
+      background: #fff9ec;
+      border: 3px solid #19162b;
+      box-shadow: 5px 5px #19162b;
+      border-radius: 12px;
+    }
+    header,
+    section,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    header {
+      height: 52px;
+      border-radius: 0;
+      border-width: 0 0 3px;
+      box-shadow: none;
+      padding: 0 3%;
+      gap: 32px;
+    }
+    b {
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+    button,
+    a {
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      background: none;
+      border: 0;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      text-decoration: underline;
+    }
+    article {
+      position: absolute;
+      overflow: auto;
+      max-height: calc(100dvh - 163px);
+    }
+    section {
+      background: #bfaeff;
+      border-bottom: 3px solid #19162b;
+      font: bold 16px monospace;
+      padding: 9px 14px;
+      cursor: move;
+      touch-action: none;
+      user-select: none;
+    }
+    section button {
+      margin-left: auto;
+      font-size: 19px;
+    }
+    #terminal {
+      left: 6%;
+      top: 17%;
+      width: min(680px, 51vw);
+    }
+    main {
+      background: #191729;
+      color: #f7efff;
+      font: 17px/1.65 monospace;
+      padding: 26px;
+      height: min(415px, 48dvh);
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    #log {
+      white-space: pre-wrap;
+    }
+    em {
+      font-style: normal;
+      color: #cabbff;
+    }
+    strong {
+      color: #cdfc81;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      font: inherit;
+      background: none;
+      color: white;
+      outline: none;
+      border: none;
+      min-width: 0;
+      flex: 1;
+      caret-color: #cbff80;
+    }
+    footer {
+      padding: 12px 16px;
+      font: bold 14px monospace;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    footer button {
+      border: 1px solid;
+      border-radius: 5px;
+      padding: 5px 10px;
+      background: #e4dcff;
+    }
+    #photos {
+      width: 35%;
+      left: 56%;
+      top: 12%;
+      transform: rotate(3deg);
+    }
+    img {
+      width: 100%;
+      display: block;
+      padding: 10px 10px 0;
+    }
+    #note {
+      left: 61%;
+      top: 57%;
+      background: #fff39c;
+      transform: rotate(-4deg);
+    }
+    p {
+      margin: 22px;
+      font: 19px/1.6 monospace;
+    }
+    nav {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px;
+      white-space: nowrap;
+      font: bold 18px monospace;
+      gap: 6px;
+      z-index: 100000;
+    }
+    nav button,
+    nav a {
+      padding: 10px;
+      border-radius: 7px;
+    }
+    nav button:first-child {
+      background: #ceff86;
+      border: 2px solid;
+    }
+    @media (max-width: 900px) {
+      #terminal,
+      #photos,
+      #note {
+        width: 94%;
+        left: 3%;
+        top: 12%;
+        transform: none;
+      }
+      header span {
+        display: none;
+      }
+      header {
+        gap: 10px;
+      }
+      main {
+        font-size: 14px;
+        padding: 14px;
+        height: 50dvh;
+      }
+      nav {
+        font-size: 13px;
+        padding: 5px;
+        gap: 0;
+      }
+      nav button,
+      nav a {
+        padding: 8px 5px;
+      }
+      footer {
+        gap: 4px;
+        font-size: 12px;
+        padding: 8px;
+      }
+      footer button {
+        padding: 4px;
+      }
+      b {
+        font-size: 19px;
+      }
+    }
+  </style>
+  <header>
+    <a href="/"><b>✿　nidish.xyz</b></a
+    ><a href="/resume/">Résumé</a><a href="/blog/">Blog</a
+    ><button onclick="show('wall')">Wallpaper</button
+    ><button onclick="run('help')">Help</button
+    ><span style="margin-left: auto; font: 16px monospace"
+      >Bengaluru　 ◒　 <time></time
+    ></span>
+  </header>
+  <article id="photos">
+    <section style="background: #ffa97e">
+      ▧　Photos<button aria-label="Close photos">×</button>
+    </section>
+    <img alt="Highway at dusk" src="/img/DSCF0829.jpg" />
+    <footer>
+      <button onclick="photo(-1)">←</button
+      ><span id="caption">01 / 03　 DSCF0829.jpg</span
+      ><button style="margin-left: auto" onclick="photo(1)">→</button>
+    </footer>
+  </article>
+  <article id="note">
+    <section style="background: #ffda56">
+      ✧　sticky.note<button aria-label="Close note">×</button>
+    </section>
+    <p>☑　Build an agent<br />☑　Chase a sunset<br />☐　Write about it_</p>
+  </article>
+  <article id="terminal">
+    <section>
+      ❯_　Terminal　~/portfolio<button aria-label="Close terminal">×</button>
+    </section>
+    <main>
+      <div id="log" aria-live="polite">
+        <strong>✦ Welcome to nidish.xyz</strong>
+        <em>Type help for commands or use the shortcuts below.</em>
+      </div>
+      <form>
+        <strong>guest@nidish.xyz ~ $</strong
+        ><input
+          aria-label="Command"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type here…"
+        />
+      </form>
+    </main>
+    <footer>
+      <button>help</button><button>neofetch</button><button>projects</button
+      ><button>photos</button><button>contact</button><button>clear</button>
+    </footer>
+  </article>
+  <nav>
+    <button onclick="show('terminal')">❯_ Terminal</button
+    ><button onclick="show('photos')">▧ Photos</button
+    ><button onclick="show('note')">✎ Notes</button
+    ><a href="mailto:admin@nidish.xyz">✉ Mail</a>
+  </nav>
+  <style>
+    #boot {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, #352955, #100f20 75%);
+      color: #c4afff;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      z-index: 200000;
+      font: 16px monospace;
+    }
+    #boot:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(transparent 0 3px, #0002 4px);
+      pointer-events: none;
+    }
+    #boot pre {
+      font: bold clamp(7px, 2.6vw, 26px) / 1 monospace;
+      text-shadow: 0 0 24px #ad8fff77;
+    }
+    #boot button {
+      margin-top: 40px;
+      color: #ccc2e0;
+    }
+    #boot progress {
+      margin: 22px auto;
+      width: 75%;
+      accent-color: #ceff86;
+    }
+    #boot[hidden] {
+      display: none;
+    }
+    #wall {
+      width: min(460px, 94%);
+      left: 52%;
+      top: 24%;
+      padding-bottom: 14px;
+    }
+    #wall div {
+      display: flex;
+      gap: 9px;
+      padding: 15px;
+    }
+    #wall div button {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      font: 15px monospace;
+    }
+    #wall img {
+      padding: 0;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    #wall label {
+      display: block;
+      text-align: center;
+      cursor: pointer;
+      background: #ceff86;
+      border: 2px solid;
+      margin: 0 16px;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    #wall input {
+      width: 1px;
+    }
+    #secret {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150000;
+      overflow: hidden;
+    }
+    #secret pre {
+      position: absolute;
+      bottom: 12%;
+      left: 0;
+      color: #fff39c;
+      background: #191729;
+      padding: 16px;
+      border-radius: 10px;
+      font: bold 19px monospace;
+      animation: walk 6s linear forwards;
+    }
+    @keyframes walk {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(105vw);
+      }
+    }
+    #secret i {
+      position: absolute;
+      top: -4%;
+      font: 25px monospace;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(400deg);
+      }
+    }
+    @media (max-width: 900px) {
+      #wall {
+        left: 3%;
+      }
+      header {
+        font-size: 13px;
+        gap: 1px;
+      }
+      header b {
+        font-size: 15px;
+      }
+      main {
+        font-size: clamp(11px, 3vw, 14px);
+      }
+    }
+  </style>
+  <article id="wall" hidden>
+    <section>
+      ▧　Wallpaper<button aria-label="Close wallpaper">×</button>
+    </section>
+    <div></div>
+    <label>Choose a local image<input type="file" accept="image/*" /></label>
+  </article>
+  <div id="secret"></div>
+  <div id="boot">
+    <pre>
+       █      █  █        █                          
+              █           █                          
+████   █   ████  █   ████ ████      █   █ █   █ █████
+█   █  █  █   █  █  █     █   █      █ █  █   █    █ 
+█   █  █  █   █  █   ███  █   █       █    ████   █  
+█   █  █  █   █  █      █ █   █      █ █      █  █   
+█   █  █   ████  █  ████  █   █  █  █   █  ███  █████</pre
+    >
+    <strong>✦　 nidish.xyz　 /　 2.0　 ✦</strong
+    ><progress max="100" value="0"></progress><span>Starting shell…</span
+    ><button>Skip boot　[ Esc ]</button>
+  </div>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      input = $("#terminal input"),
+      log = $("#log"),
+      pane = $("main");
+    let z = 1,
+      i = 0,
+      pos = 0;
+    const stack = [],
+      pics = ["/img/DSCF0829.jpg", "/img/DSCF0834.jpg", "/img/DSCF0604.jpg"];
+    function photo(n) {
+      i = (i + n + 3) % 3;
+      $("img").src = pics[i];
+      $("img").alt = ["Highway at dusk", "Night sky", "Clouds above rooftops"][
+        i
+      ];
+      $("#caption").textContent =
+        "0" + (i + 1) + " / 03　 DSCF" + ["0829", "0834", "0604"][i] + ".jpg";
+    }
+    function show(id) {
+      const w = $("#" + id);
+      w.hidden = false;
+      w.style.zIndex = ++z;
+      if (id === "terminal") input.focus();
+    }
+    document.querySelectorAll("article").forEach((w) => {
+      w.onpointerdown = () => (w.style.zIndex = ++z);
+      const bar = w.querySelector("section");
+      bar.querySelector("button").onclick = () => (w.hidden = true);
+      bar.onpointerdown = (e) => {
+        if (e.target !== bar) return;
+        bar.setPointerCapture(e.pointerId);
+        let dx = e.clientX - w.offsetLeft,
+          dy = e.clientY - w.offsetTop;
+        bar.onpointermove = (m) => {
+          w.style.left =
+            Math.max(0, Math.min(innerWidth - w.offsetWidth, m.clientX - dx)) +
+            "px";
+          w.style.top =
+            Math.max(52, Math.min(innerHeight - 145, m.clientY - dy)) + "px";
+        };
+        bar.onlostpointercapture = () => (bar.onpointermove = null);
+      };
+    });
+    const answers = {
+      whoami:
+        "Nidish G.  /  Software engineer at Wells Fargo\nI build AI agents and data pipelines in Bengaluru.",
+      ls: "projects/    photos/    notes/    contact.txt",
+      projects:
+        "01   AI agent SDKs       LangChain · Google ADK\n02   Data pipelines      AWS Glue · Terraform\n03   Agronomy chatbot    Bedrock · Streamlit",
+      help: "whoami   ls   projects   photos   notes   contact\nneofetch   wallpaper   reboot\nclear    exit    ↑ / ↓  command history",
+      contact: "admin@nidish.xyz   ·   github.com/NidPlays",
+      photos: "Opened Photos.",
+      notes: "Opened Notes.",
+    };
+    function run(raw) {
+      show("terminal");
+      const cmd = raw
+        .trim()
+        .toLowerCase()
+        .replace(/^(open |cd |cat )/, "")
+        .replace(/(\.txt|\/)$/, "");
+      input.value = "";
+      if (!cmd) return;
+      stack.push(raw);
+      pos = stack.length;
+      if (cmd === "clear") {
+        log.replaceChildren();
+        return;
+      }
+      if (cmd === "exit") {
+        $("#terminal").hidden = true;
+        return;
+      }
+      const prompt = document.createElement("strong");
+      prompt.textContent = "guest@nidish.xyz ~ $ ";
+      log.append(prompt, raw + "\n");
+      if (special(cmd)) return;
+      log.append(
+        (Object.hasOwn(answers, cmd)
+          ? answers[cmd]
+          : "Unknown command. Try help.") + "\n\n",
+      );
+      pane.scrollTop = pane.scrollHeight;
+      if (cmd === "photos" || cmd === "notes")
+        show(cmd === "notes" ? "note" : cmd);
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      run(input.value);
+    };
+    input.onkeydown = (e) => {
+      if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+        e.preventDefault();
+        pos = Math.min(
+          stack.length,
+          Math.max(0, pos + (e.key === "ArrowUp" ? -1 : 1)),
+        );
+        input.value = stack[pos] || "";
+      }
+    };
+    document
+      .querySelectorAll("#terminal footer button")
+      .forEach((b) => (b.onclick = () => run(b.textContent)));
+    function clock() {
+      $("time").textContent = new Date().toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+    const boot = $("#boot"),
+      wall = $("#wall"),
+      secret = $("#secret");
+    let timer,
+      started = Date.now();
+    function ready() {
+      clearInterval(timer);
+      boot.hidden = true;
+      show("terminal");
+    }
+    function start() {
+      clearInterval(timer);
+      boot.hidden = false;
+      started = Date.now();
+      const bar = $("#boot progress");
+      bar.value = 0;
+      timer = setInterval(() => {
+        bar.value += 1;
+        $("#boot span").textContent = [
+          "Starting shell…",
+          "Mounting ~/portfolio…",
+          "Loading photo library…",
+          "Restoring desktop…",
+          "Welcome, guest.",
+        ][Math.min(4, Math.floor(bar.value / 20))];
+        if (bar.value === 100) ready();
+      }, 40);
+    }
+    $("#boot button").onclick = ready;
+    document.addEventListener("keydown", (e) => {
+      if (!boot.hidden && e.key === "Escape") ready();
+    });
+    let local;
+    function wallpaper(src) {
+      document.body.style.backgroundImage = 'url("' + src + '")';
+      wall.hidden = true;
+      show("terminal");
+    }
+    pics.forEach((src, n) => {
+      const b = document.createElement("button"),
+        img = new Image();
+      img.src = src;
+      b.append(img, ["Dusk", "Stars", "Sky"][n]);
+      b.onclick = () => {
+        wallpaper(src);
+        try {
+          localStorage.setItem("nidishWall", n);
+        } catch {}
+      };
+      $("#wall div").append(b);
+    });
+    try {
+      const saved = localStorage.getItem("nidishWall");
+      if (saved && pics[saved]) wallpaper(pics[saved]);
+    } catch {}
+    $("#wall input").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      try {
+        await img.decode();
+      } catch {
+        URL.revokeObjectURL(img.src);
+        alert("Choose a readable image.");
+        return;
+      }
+      if (local) URL.revokeObjectURL(local);
+      local = img.src;
+      wallpaper(local);
+    };
+    function special(cmd) {
+      if (cmd === "neofetch") {
+        const art = document.createElement("em");
+        art.textContent =
+          [
+            "███   ██   guest@nidish.xyz",
+            "████  ██   ───────────────",
+            "██ ██ ██   Site   nidish.xyz",
+            "██  ████   Role   AI engineer",
+            "██   ███   Base   Bengaluru",
+            "           Shell  portfolio",
+            "           Up     " +
+              Math.floor((Date.now() - started) / 1000) +
+              "s",
+          ].join("\n") + "\n";
+        log.append(art);
+        for (const c of [
+          "#ff9780",
+          "#fff39c",
+          "#ceff86",
+          "#98dfff",
+          "#bfaeff",
+          "#ffb5df",
+        ]) {
+          const sw = document.createElement("span");
+          sw.style.color = c;
+          sw.textContent = "███";
+          log.append(sw);
+        }
+        log.append("\n\n");
+      } else if (cmd === "wallpaper") {
+        show("wall");
+      } else if (cmd === "reboot") {
+        log.replaceChildren();
+        start();
+      } else if (cmd === "meow") {
+        const cat = document.createElement("pre");
+        cat.textContent = " /\\_/\\  \n( o.o )  git purr\n > ^ <";
+        cat.onanimationend = () => cat.remove();
+        secret.append(cat);
+      } else if (cmd === "party") {
+        for (let n = 0; n < 115; n++) {
+          const star = document.createElement("i");
+          star.textContent = ["✦", "✿", "◆", "★"][n % 4];
+          star.style.left = Math.random() * 100 + "%";
+          star.style.color = ["#ffc1e6", "#fff39c", "#cdfc81", "#bfaeff"][
+            n % 4
+          ];
+          star.style.animationDelay = Math.random() * 1.8 + "s";
+          star.onanimationend = () => star.remove();
+          secret.append(star);
+        }
+      } else return false;
+      pane.scrollTop = pane.scrollHeight;
+      return true;
+    }
+    clock();
+    setInterval(clock, 10000);
+    run("whoami");
+    run("ls");
+    input.blur();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ready();
+    else start();
+  </script>
+</html>

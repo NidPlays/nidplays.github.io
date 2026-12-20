@@ -1,4 +1,4 @@
-import { BookOpen, FolderGit2 } from 'lucide-react'
+import { BookOpen, FolderGit2, Monitor } from 'lucide-react'
 import { useTypewriter } from '../hooks'
 
 const roles = [
@@ -41,6 +41,9 @@ export default function Hero() {
             <span className="prompt">nidish@portfolio:~$</span> ./explore.sh
           </p>
           <div className="hero-actions">
+            <a className="btn" href="/desktop/">
+              <Monitor size={16} aria-hidden="true" /> launch desktop
+            </a>
             <a className="btn primary" href="#projects">
               <FolderGit2 size={16} aria-hidden="true" /> view projects
             </a>
