@@ -1,10 +1,10 @@
 # ============================================================================
-# nidish@blog:~$ — Zensical configuration
+# nidish.xyz — Zensical configuration
 # Docs: https://zensical.org/docs/
 # ============================================================================
 
 [project]
-site_name = "nidish@blog:~$"
+site_name = "nidish.xyz"
 site_description = "Nidish's blog — notes on code, design and everything in between."
 site_author = "Nidish"
 
@@ -17,7 +17,7 @@ Copyright &copy; 2026 Nidish &mdash; <a href="/">back to portfolio</a>
 """
 
 nav = [
-  { "~$ cat welcome.md" = "index.md" },
+  { "Blog" = "index.md" },
   { "posts" = [
     { "hello, world" = "posts/hello-world.md" },
   ] },
@@ -43,8 +43,6 @@ features = [
     "content.tooltips",
     "navigation.footer",
     "navigation.indexes",
-    "navigation.instant",
-    "navigation.instant.prefetch",
     "navigation.sections",
     "navigation.top",
     "navigation.tracking",

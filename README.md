@@ -15,11 +15,10 @@ Terminal-themed personal site, dark with a blue accent. Live at
 cd portfolio && npm install && npm run dev
 
 # blog (http://localhost:8000)
-cd blog && pip install zensical && zensical serve
+cd blog && pip install zensical && python3 catalog.py && zensical serve
 ```
 
-Blog posts are Markdown files in `blog/docs/posts/` — add the new post to the
-`nav` list in `blog/zensical.toml` and link it from `blog/docs/index.md`.
+Write public posts in `blog/docs/posts/<slug>.md` with a level-one title and the date and category format in `hello-world.md`. Run `python3 blog/catalog.py` after edits during local development. Deployment regenerates the explorer, terminal index and RSS automatically. The index includes full Markdown, so keep drafts outside this directory. Add a link in `blog/docs/index.md` for readers without JavaScript.
 
 ## Build
 

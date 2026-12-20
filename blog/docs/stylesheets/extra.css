@@ -1,238 +1,471 @@
-/* ==========================================================================
-   nidish@blog — dark terminal / blue overrides for the slate scheme
-   Matches the portfolio palette (portfolio/src/index.css).
-   ========================================================================== */
-
-/* same stack as the portfolio (portfolio/src/index.css --mono): the theme's
-   default fallbacks are sans-serif, so a missed webfont load would render the
-   blog in a different font family than the portfolio. The theme declares these
-   variables on body, so the override must live there too. */
-body {
-  --md-text-font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --md-code-font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+* {
+  box-sizing: border-box;
 }
-
 :root {
-  --nid-bg: #060b14;
-  --nid-panel: #0b1322;
-  --nid-panel-2: #0e1728;
-  --nid-border: #1c2a42;
-  --nid-accent: #58a6ff;
-  --nid-accent-strong: #2f81f7;
-  --nid-glow: rgba(88, 166, 255, 0.18);
-  --nid-text: #dbe6f5;
-  --nid-dim: #7d8fa9;
+  --ink: #19162b;
+  --paper: #fff9ec;
+  --lime: #ceff86;
+  --line: 2px solid var(--ink);
 }
-
-[data-md-color-scheme="slate"] {
-  --md-hue: 218;
-
-  /* page */
-  --md-default-bg-color: var(--nid-bg);
-  --md-default-fg-color: var(--nid-text);
-  --md-default-fg-color--light: var(--nid-dim);
-  --md-default-fg-color--lighter: rgba(125, 143, 169, 0.5);
-  --md-default-fg-color--lightest: rgba(125, 143, 169, 0.2);
-
-  /* header + primary */
-  --md-primary-fg-color: var(--nid-bg);
-  --md-primary-fg-color--light: var(--nid-panel);
-  --md-primary-fg-color--dark: var(--nid-bg);
-  --md-primary-bg-color: var(--nid-text);
-  --md-primary-bg-color--light: var(--nid-dim);
-
-  /* accent + links */
-  --md-accent-fg-color: var(--nid-accent);
-  --md-accent-fg-color--transparent: var(--nid-glow);
-  --md-typeset-a-color: var(--nid-accent);
-
-  /* code */
-  --md-code-bg-color: var(--nid-panel);
-  --md-code-fg-color: var(--nid-text);
-
-  /* footer */
-  --md-footer-bg-color: var(--nid-panel);
-  --md-footer-bg-color--dark: var(--nid-bg);
+body {
+  margin: 0;
+  background: #b7c4ff url(/img/DSCF0604.jpg) center/cover fixed;
+  font: 17px Arial;
+  color: var(--ink);
 }
-
-/* header: translucent + blur with a thin border, same as the portfolio nav */
-.md-header {
-  background: rgba(6, 11, 20, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--nid-border);
+header,
+.title,
+.toolbar,
+footer,
+#dock,
+#tabs,
+.file {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+header,
+main,
+#dock {
+  background: var(--paper);
+  border: 3px solid;
+  border-radius: 12px;
+  box-shadow: 5px 5px var(--ink);
+}
+header {
+  border-width: 0 0 3px;
+  border-radius: 0;
+  padding: 0 4%;
+  height: 54px;
   box-shadow: none;
+  gap: 32px;
 }
-
-/* hide the theme logo icon — the portfolio brand is text-only */
-.md-header__button.md-logo {
-  display: none;
+header a:first-child {
+  font: bold 24px Arial;
+  letter-spacing: -1px;
+  margin-right: auto;
 }
-
-/* site title styled as the portfolio brand: nidish @blog :~$ */
-.md-header__topic:first-child {
-  font-weight: 700;
-  font-size: 0.75rem; /* 15px — same as the portfolio brand */
-  color: var(--nid-text);
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
-
-.nid-brand-dim {
-  color: var(--nid-dim);
+button,
+input {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 8px;
 }
-
-.nid-brand-accent {
-  color: var(--nid-accent);
+button:hover,
+a:hover {
+  text-decoration: underline;
 }
-
-/* headings: monospace prompt marker */
-.md-typeset h1,
-.md-typeset h2 {
-  font-weight: 700;
-  color: var(--nid-text);
+main {
+  max-width: 1020px;
+  margin: 6vh auto 115px;
+  width: 94%;
+  overflow: hidden;
 }
-
-.md-typeset h2::before {
-  content: "# ";
-  color: var(--nid-accent);
+.title,
+footer,
+#tabs,
+#dock,
+.toolbar,
+aside,
+.file {
+  font: 16px monospace;
 }
-
-/* code blocks: panel look with subtle border */
-.md-typeset pre > code {
-  border: 1px solid var(--nid-border);
+.title {
+  background: #bfaeff;
+  border-bottom: var(--line);
+  padding: 7px 17px;
+  gap: 10px;
+}
+.title b {
+  margin-right: auto;
+}
+.title a,
+.title button {
+  font: 23px monospace;
+  padding: 0 6px;
+}
+.toolbar {
+  padding: 10px 23px;
+  border-bottom: var(--line);
+  flex-wrap: wrap;
+}
+input {
+  margin-left: auto;
+  border: var(--line);
+  border-radius: 6px;
+  background: white;
+  width: 32%;
+}
+.explorer {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  min-height: 410px;
+}
+aside {
+  padding: 24px 14px;
+  background: #f2edff;
+  border-right: var(--line);
+}
+aside button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+.active {
+  background: var(--lime);
+  border: var(--line);
+}
+aside small {
+  display: block;
+  padding: 15px;
+  letter-spacing: 2px;
+}
+section {
+  padding: 35px 42px;
+  min-width: 0;
+}
+h1 {
+  font: bold clamp(36px, 5vw, 66px) / 1.06 Arial;
+  letter-spacing: -0.065em;
+  margin: 0 0 14px;
+}
+section p {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 0 0 34px;
+}
+.file {
+  padding: 21px 16px;
+  border-block: 1px solid;
+  background: #fffdf6;
+  overflow-wrap: anywhere;
+}
+.file:hover {
+  background: #fff197;
+}
+.file:before {
+  content: "≡";
+  font: 32px monospace;
+  background: #ffc094;
+  border: var(--line);
+  border-radius: 4px;
+  padding: 0 6px;
+  box-shadow: 3px 3px;
+}
+.file small {
+  display: block;
+  margin-top: 7px;
+}
+.file time {
+  margin-left: auto;
+  font-size: 14px;
+}
+footer {
+  justify-content: space-between;
+  border-top: var(--line);
+  padding: 13px 22px;
+  background: #fff198;
+  font-size: 14px;
+}
+#dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  white-space: nowrap;
+  font-weight: bold;
+}
+#dock a:nth-child(2) {
+  background: var(--lime);
+  border: var(--line);
+  border-radius: 7px;
+  padding: 9px;
+}
+#tabs {
+  background: #eee8ff;
+  border-bottom: var(--line);
+  padding: 0 16px;
+  overflow: auto;
+}
+#tabs a {
+  padding: 10px;
+  white-space: nowrap;
+}
+#tabs .current {
+  background: var(--paper);
+  border-inline: var(--line);
+}
+article,
+#source,
+.comments {
+  max-width: 805px;
+  margin: auto;
+  padding: 40px 30px;
+  font: 21px/1.65 Georgia;
+  overflow-wrap: anywhere;
+}
+article h2,
+.comments {
+  font-family: Arial;
+}
+article a {
+  text-decoration: underline;
+  text-decoration-color: #9574ff;
+}
+.headerlink {
+  opacity: 0;
+}
+:hover > .headerlink,
+.headerlink:focus {
+  opacity: 1;
+}
+pre,
+#source {
+  white-space: pre-wrap;
+  font: 16px/1.65 monospace;
+}
+article pre {
+  background: #191729;
+  color: #cdfc81;
+  padding: 22px;
+  border-radius: 9px;
+  overflow: auto;
+}
+article img {
+  max-width: 100%;
+}
+article code {
+  font-size: 0.87em;
+}
+article .highlight {
+  position: relative;
+}
+.copy {
+  float: right;
+  color: #ddd1ff;
+}
+#percent {
+  position: fixed;
+  bottom: 24px;
+  right: 3%;
+  padding: 10px;
+  background: var(--paper);
+  border: var(--line);
   border-radius: 8px;
 }
-
-/* inline code: blue tint */
-.md-typeset code {
-  border-radius: 4px;
+.focus header,
+.focus #dock,
+.focus .toolbar,
+.focus #tabs,
+.focus #percent,
+.focus .comments {
+  display: none;
 }
-
-/* blockquotes: blue bar */
-.md-typeset blockquote {
-  border-left: 2px solid var(--nid-accent);
-  color: var(--nid-dim);
+.focus main {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
 }
-
-/* buttons + interactive highlights follow the accent */
-.md-typeset .md-button--primary {
-  background-color: var(--nid-accent-strong);
-  border-color: var(--nid-accent-strong);
+.focus {
+  background: var(--paper);
 }
-
-/* sidebar: dim inactive, blue active */
-.md-nav__item .md-nav__link--active,
-.md-nav__item .md-nav__link--active code {
-  color: var(--nid-accent);
-}
-
-/* mobile nav drawer: floating frosted glass panel, same recipe and shape
-   as the portfolio hamburger menu (portfolio/src/index.css) — slides in
-   from the left and is only as tall as its items */
-@media screen and (max-width: 76.1875em) {
-  /* keep the header crisp above the page overlay at all times, like the
-     portfolio header above its scrim (header is z-index 4, overlay 5).
-     Scoping this to the drawer's :checked state made the header dip under
-     the overlay while its closing fade was still running. The drawer opens
-     below the header, so nothing overlaps. */
-  .md-header {
-    z-index: 6;
+@media (max-width: 730px) {
+  header {
+    gap: 12px;
+    font-size: 14px;
   }
-
-  /* the theme already floats and slides the drawer; only restyle the
-     surface and let the panel end at its last item */
-  .md-sidebar--primary {
-    top: 3rem; /* clear the 2.4rem header, like the portfolio panel */
-    height: fit-content;
-    max-height: calc(100% - 3.6rem);
-    background: rgba(11, 19, 34, 0.62);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5);
-    backdrop-filter: blur(18px) saturate(1.5);
-    border: 1px solid rgba(88, 166, 255, 0.18);
-    border-radius: 12px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.07),
-      0 0 24px var(--nid-glow),
-      0 24px 48px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
+  header a:first-child {
+    font-size: 17px;
   }
-
-  /* the theme absolutely positions the scrollwrap, which would collapse a
-     fit-content panel — let it size the panel instead */
-  .md-sidebar--primary .md-sidebar__scrollwrap {
-    position: static;
-    height: auto;
-    max-height: calc(100dvh - 4rem);
-    overflow-y: auto;
+  main {
+    margin-top: 18px;
   }
-
-  .md-nav--primary,
-  .md-nav--primary .md-nav,
-  .md-nav--primary .md-nav__title {
-    background: transparent;
+  .toolbar {
+    gap: 6px;
+    padding: 8px;
+    font-size: 13px;
   }
-
-  /* drawer rows styled like the portfolio menu: no title block, no pill,
-     hairline dividers, dim text that turns accent when active/hovered */
-  .md-nav--primary .md-nav__title[for="__drawer"] {
+  .toolbar button {
+    padding: 8px 4px;
+  }
+  input {
+    width: 100%;
+  }
+  .explorer {
+    display: block;
+    min-height: 340px;
+  }
+  aside,
+  aside div {
+    display: flex;
+  }
+  aside {
+    padding: 6px;
+    border: 0;
+    border-bottom: var(--line);
+    overflow: auto;
+  }
+  aside button {
+    width: auto;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 9px;
+  }
+  aside hr,
+  aside small {
     display: none;
   }
-
-  .md-nav--primary > .md-nav__list {
-    gap: 0;
-    padding: 0.5rem 1.1rem;
+  section,
+  article,
+  #source,
+  .comments {
+    padding: 24px 16px;
+    font-size: 18px;
   }
-
-  .md-nav--primary > .md-nav__list > .md-nav__item + .md-nav__item {
-    border-top: 1px solid rgba(88, 166, 255, 0.08);
+  .file {
+    padding: 15px 4px;
+    gap: 10px;
+    font-size: 14px;
+    flex-wrap: wrap;
   }
-
-  .md-nav--primary .md-nav__item--section {
-    margin-top: 0;
+  #dock {
+    font-size: 14px;
+    bottom: 10px;
   }
-
-  .md-nav--primary .md-nav__link {
+  #percent {
+    position: static;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  article pre {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+@media print {
+  header,
+  .toolbar,
+  .title,
+  #dock,
+  #tabs,
+  footer,
+  .comments,
+  .copy {
+    display: none;
+  }
+  body,
+  main,
+  article pre {
+    background: white;
+    color: black;
+    border: none;
+    box-shadow: none;
     margin: 0;
-    padding: 0.7rem 0;
-    border-radius: 0;
-    color: var(--nid-dim);
-    font-weight: 400;
-  }
-
-  .md-nav--primary .md-nav__item--section > .md-nav__link {
-    font-weight: 400;
-  }
-
-  .md-nav--primary .md-nav__item .md-nav__link--active {
-    background: transparent;
-    color: var(--nid-accent);
-    font-weight: 400;
-  }
-
-  .md-nav--primary .md-nav__link[for]:focus:not(.md-nav__link--active),
-  .md-nav--primary .md-nav__link[for]:hover:not(.md-nav__link--active),
-  .md-nav--primary .md-nav__link[href]:focus:not(.md-nav__link--active),
-  .md-nav--primary .md-nav__link[href]:hover:not(.md-nav__link--active) {
-    background: transparent;
-    color: var(--nid-accent);
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .md-sidebar--primary { background: var(--nid-panel); }
+    width: 100%;
+    overflow: visible;
   }
 }
-
-/* comments (giscus) */
-#__comments {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--nid-border);
+.reading #dock {
+  position: static;
+  transform: none;
+  width: max-content;
+  margin: 24px auto;
 }
-
-.giscus {
-  margin-top: 1rem;
+.reading main {
+  margin-bottom: 16px;
 }
-
-/* search field on dark header */
-.md-search__form {
-  background-color: var(--nid-panel-2);
+.reading.focus main {
+  margin: 0 auto;
+}
+@media (max-width: 1220px) {
+  #percent {
+    position: static;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+}
+@media (max-width: 730px) {
+  .toolbar button,
+  .toolbar a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .toolbar {
+    gap: 4px;
+  }
+  .title a,
+  .title button {
+    padding: 4px 7px;
+  }
+}
+#theme {
+  font: 23px "DejaVu Sans";
+  padding: 4px;
+  min-width: 34px;
+  min-height: 40px;
+}
+[data-theme="dark"] {
+  --paper: #28243e;
+  --ink: #f6efff;
+  --line: 2px solid #131022;
+}
+[data-theme="dark"] body:not(.focus) {
+  background-color: #62617b;
+  background-blend-mode: multiply;
+}
+[data-theme="dark"] :is(header, main, #dock) {
+  border-color: #100f1c;
+  box-shadow: 5px 5px #100f1c;
+}
+[data-theme="dark"] .title {
+  background: #564584;
+}
+[data-theme="dark"] :is(aside, #tabs) {
+  background: #211e34;
+}
+[data-theme="dark"] :is(input, .file, article pre) {
+  background: #121020;
+  color: #f7efff;
+}
+[data-theme="dark"] :is(.active, .file:hover, #dock a:nth-child(2)) {
+  color: #151323;
+  background: var(--lime);
+}
+[data-theme="dark"] footer {
+  background: #493920;
+  color: #ffedab;
+}
+@media (max-width: 420px) {
+  header {
+    gap: 6px;
+    font-size: 12px;
+  }
+  header a:first-child {
+    font-size: 15px;
+  }
+}
+@media print {
+  [data-theme="dark"] body,
+  [data-theme="dark"] main,
+  [data-theme="dark"] article pre {
+    background: white !important;
+    color: black;
+    box-shadow: none;
+  }
 }

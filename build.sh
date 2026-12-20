@@ -12,7 +12,7 @@ echo "==> Building portfolio (Vite)"
 
 echo "==> Building blog (Zensical)"
 pip install --quiet zensical
-(cd blog && zensical build)
+(cd blog && python3 catalog.py && zensical build)
 
 echo "==> Assembling dist/"
 rm -rf dist

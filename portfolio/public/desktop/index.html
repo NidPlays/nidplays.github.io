@@ -207,11 +207,65 @@
       }
     }
   </style>
+  <style>
+    #theme {
+      font: 24px "DejaVu Sans";
+      min-width: 36px;
+      min-height: 40px;
+    }
+    [data-theme="dark"] body {
+      background-color: #62617b;
+      background-blend-mode: multiply;
+      color: #f6efff;
+    }
+    [data-theme="dark"] :is(header, article, nav) {
+      background: #28243e;
+      border-color: #100f1c;
+      box-shadow: 5px 5px #100f1c;
+    }
+    [data-theme="dark"] header {
+      box-shadow: none;
+    }
+    [data-theme="dark"] section {
+      background: #564584 !important;
+      border-color: #100f1c;
+    }
+    [data-theme="dark"] #photos section {
+      background: #88452f !important;
+    }
+    [data-theme="dark"] #note section {
+      background: #75531a !important;
+    }
+    [data-theme="dark"] #note {
+      background: #403321;
+      color: #ffe8a1;
+    }
+    [data-theme="dark"] footer button {
+      background: #473a6c;
+      border-color: #ad9be0;
+    }
+    [data-theme="dark"] :is(nav button:first-child, #wall label) {
+      color: #19162b;
+    }
+    [data-theme="dark"] main {
+      background: #100e1d;
+    }
+    @media (max-width: 500px) {
+      header button[onclick*="help"] {
+        display: none;
+      }
+      header a,
+      header button {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <script src="/theme.js"></script>
   <header>
     <a href="/"><b>✿　nidish.xyz</b></a
     ><a href="/resume/">Résumé</a><a href="/blog/">Blog</a
     ><button onclick="show('wall')">Wallpaper</button
-    ><button onclick="run('help')">Help</button
+    ><button onclick="run('help')">Help</button><button id="theme">☾</button
     ><span style="margin-left: auto; font: 16px monospace"
       >Bengaluru　 ◒　 <time></time
     ></span>
@@ -390,25 +444,79 @@
     }
   </style>
   <style>
-    @media (max-width:900px) {
-      header {padding:0 8px;justify-content:space-between}
-      header a,header button {padding:0 2px;line-height:42px}
-      #wall,#terminal,#note,#photos {top:65px!important;left:3%!important;max-height:calc(100dvh - 150px)}
-      section {font-size:14px;cursor:default;padding:3px 9px}
-      section button,footer button {min-height:38px;min-width:38px}
-      #terminal footer {display:grid;grid-template-columns:repeat(3,1fr)}
-      main {padding:12px;height:clamp(120px,calc(100dvh - 310px),510px);font-size:clamp(12px,3.5vw,16px)}
-      form {display:block}
-      form input {display:block;width:100%;font-size:16px;padding:6px 0}
-      nav {width:94%;justify-content:space-evenly;bottom:12px;font-size:clamp(11px,3.25vw,15px)}
-      nav button,nav a {padding:12px 3px}
-      #boot pre {font-size:2.6vw}
-      #boot strong {font-size:12px}
-      #wall div {padding:8px}
+    @media (max-width: 900px) {
+      header {
+        padding: 0 8px;
+        justify-content: space-between;
+      }
+      header a,
+      header button {
+        padding: 0 2px;
+        line-height: 42px;
+      }
+      #wall,
+      #terminal,
+      #note,
+      #photos {
+        top: 65px !important;
+        left: 3% !important;
+        max-height: calc(100dvh - 150px);
+      }
+      section {
+        font-size: 14px;
+        cursor: default;
+        padding: 3px 9px;
+      }
+      section button,
+      footer button {
+        min-height: 38px;
+        min-width: 38px;
+      }
+      #terminal footer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      main {
+        padding: 12px;
+        height: clamp(120px, calc(100dvh - 310px), 510px);
+        font-size: clamp(12px, 3.5vw, 16px);
+      }
+      form {
+        display: block;
+      }
+      form input {
+        display: block;
+        width: 100%;
+        font-size: 16px;
+        padding: 6px 0;
+      }
+      nav {
+        width: 94%;
+        justify-content: space-evenly;
+        bottom: 12px;
+        font-size: clamp(11px, 3.25vw, 15px);
+      }
+      nav button,
+      nav a {
+        padding: 12px 3px;
+      }
+      #boot pre {
+        font-size: 2.6vw;
+      }
+      #boot strong {
+        font-size: 12px;
+      }
+      #wall div {
+        padding: 8px;
+      }
     }
-    @media (max-width:900px) and (max-height:520px){
-      #terminal footer {display:none}
-      main {height:calc(100dvh - 210px)}
+    @media (max-width: 900px) and (max-height: 520px) {
+      #terminal footer {
+        display: none;
+      }
+      main {
+        height: calc(100dvh - 210px);
+      }
     }
   </style>
   <article id="wall" hidden>
@@ -455,7 +563,9 @@
     const compact = matchMedia("(max-width: 900px)");
     function show(id) {
       if (compact.matches) {
-        document.querySelectorAll("article").forEach(app => app.hidden = true);
+        document
+          .querySelectorAll("article")
+          .forEach((app) => (app.hidden = true));
         if (id !== "terminal") input.blur();
       }
       const w = $("#" + id);
@@ -485,14 +595,90 @@
     const answers = {
       whoami:
         "Nidish G.  /  Software engineer at Wells Fargo\nI build AI agents and data pipelines in Bengaluru.",
-      ls: "projects/    photos/    notes/    contact.txt",
+      ls: "blog/   projects/    photos/    notes/    contact.txt",
       projects:
         "01   AI agent SDKs       LangChain · Google ADK\n02   Data pipelines      AWS Glue · Terraform\n03   Agronomy chatbot    Bedrock · Streamlit",
-      help: "whoami   ls   projects   photos   notes   contact\nneofetch   wallpaper   reboot\nclear    exit    ↑ / ↓  command history",
+      help: "whoami   ls   projects   photos   notes   contact\nneofetch   wallpaper   reboot\ncd blog   ls   tree   grep   random   cat / open <file.md>\nclear    exit    ↑ / ↓  command history",
       contact: "admin@nidish.xyz   ·   github.com/NidPlays",
       photos: "Opened Photos.",
       notes: "Opened Notes.",
     };
+    let inBlog = false;
+    try {
+      const restored = JSON.parse(localStorage.getItem("blog:minimized"));
+      if (
+        typeof restored === "string" &&
+        /^\/blog\/posts\/[\w-]+\/$/.test(restored)
+      ) {
+        const link = document.querySelector('header a[href="/blog/"]');
+        link.href = restored;
+        link.textContent = "Notepad";
+        link.onclick = () => localStorage.removeItem("blog:minimized");
+      }
+    } catch {}
+    function blogCommand(raw, cmd) {
+      const line = raw.trim().replace(/\/$/, "");
+      if (line === "cd .." || line === "cd blog") {
+        inBlog = line === "cd blog";
+        $("form strong").textContent =
+          "guest@nidish.xyz " + (inBlog ? "~/blog" : "~") + " $";
+        log.append(
+          inBlog
+            ? "Use ls, tree, grep or open <file>.\n\n"
+            : "Home directory\n\n",
+        );
+      } else if (cmd === "blog") {
+        location.href = "/blog/";
+      } else if (
+        (line === "ls" && inBlog) ||
+        /^(tree|random|ls blog|grep .+|(?:cat|open) .+\.md)$/.test(line)
+      ) {
+        fetch("/blog/catalog.json")
+          .then((r) => r.json())
+          .then((posts) => {
+            const match = posts.find(
+              (p) =>
+                p.file ===
+                line
+                  .split(" ")
+                  .slice(1)
+                  .join(" ")
+                  .replace(/^blog\//, ""),
+            );
+            let output;
+            if (line === "random" && posts.length)
+              location.href =
+                "/blog/" + posts[Math.floor(Math.random() * posts.length)].url;
+            else if (line.startsWith("open ") && match)
+              location.href = "/blog/" + match.url;
+            else if (/^(cat|open) /.test(line))
+              output = match?.text || "No matching file.";
+            else if (line.startsWith("grep ")) {
+              const q = line
+                .slice(5)
+                .replace(/^["']|["']$/g, "")
+                .toLowerCase();
+              output = posts
+                .filter((p) => p.text.toLowerCase().includes(q))
+                .map((p) => p.file)
+                .join("\n");
+            } else
+              output = posts
+                .map((p) =>
+                  line === "tree" ? p.category + " / " + p.file : p.file,
+                )
+                .join("\n");
+            log.append((output || "No matches.") + "\n\n");
+            pane.scrollTop = pane.scrollHeight;
+          })
+          .catch(() => {
+            log.append("Blog unavailable.\n");
+            pane.scrollTop = pane.scrollHeight;
+          });
+      } else return false;
+      pane.scrollTop = pane.scrollHeight;
+      return true;
+    }
     function run(raw) {
       show("terminal");
       const cmd = raw
@@ -513,9 +699,9 @@
         return;
       }
       const prompt = document.createElement("strong");
-      prompt.textContent = "guest@nidish.xyz ~ $ ";
+      prompt.textContent = $("form strong").textContent + " ";
       log.append(prompt, raw + "\n");
-      if (special(cmd)) return;
+      if (blogCommand(raw, cmd) || special(cmd)) return;
       log.append(
         (Object.hasOwn(answers, cmd)
           ? answers[cmd]
@@ -681,7 +867,11 @@
     run("whoami");
     run("ls");
     input.blur();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) ready();
+    if (
+      location.hash === "#resume" ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      ready();
     else start();
   </script>
 </html>
