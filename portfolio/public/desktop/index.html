@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" /><meta
     name="viewport"
-    content="width=device-width,initial-scale=1"
+    content="width=device-width,initial-scale=1,interactive-widget=resizes-content"
   /><title>nidish.xyz</title>
   <style>
     * {
@@ -389,6 +389,28 @@
       }
     }
   </style>
+  <style>
+    @media (max-width:900px) {
+      header {padding:0 8px;justify-content:space-between}
+      header a,header button {padding:0 2px;line-height:42px}
+      #wall,#terminal,#note,#photos {top:65px!important;left:3%!important;max-height:calc(100dvh - 150px)}
+      section {font-size:14px;cursor:default;padding:3px 9px}
+      section button,footer button {min-height:38px;min-width:38px}
+      #terminal footer {display:grid;grid-template-columns:repeat(3,1fr)}
+      main {padding:12px;height:clamp(120px,calc(100dvh - 310px),510px);font-size:clamp(12px,3.5vw,16px)}
+      form {display:block}
+      form input {display:block;width:100%;font-size:16px;padding:6px 0}
+      nav {width:94%;justify-content:space-evenly;bottom:12px;font-size:clamp(11px,3.25vw,15px)}
+      nav button,nav a {padding:12px 3px}
+      #boot pre {font-size:2.6vw}
+      #boot strong {font-size:12px}
+      #wall div {padding:8px}
+    }
+    @media (max-width:900px) and (max-height:520px){
+      #terminal footer {display:none}
+      main {height:calc(100dvh - 210px)}
+    }
+  </style>
   <article id="wall" hidden>
     <section>
       ▧　Wallpaper<button aria-label="Close wallpaper">×</button>
@@ -430,18 +452,23 @@
       $("#caption").textContent =
         "0" + (i + 1) + " / 03　 DSCF" + ["0829", "0834", "0604"][i] + ".jpg";
     }
+    const compact = matchMedia("(max-width: 900px)");
     function show(id) {
+      if (compact.matches) {
+        document.querySelectorAll("article").forEach(app => app.hidden = true);
+        if (id !== "terminal") input.blur();
+      }
       const w = $("#" + id);
       w.hidden = false;
       w.style.zIndex = ++z;
-      if (id === "terminal") input.focus();
+      if (id === "terminal" && !compact.matches) input.focus();
     }
     document.querySelectorAll("article").forEach((w) => {
       w.onpointerdown = () => (w.style.zIndex = ++z);
       const bar = w.querySelector("section");
       bar.querySelector("button").onclick = () => (w.hidden = true);
       bar.onpointerdown = (e) => {
-        if (e.target !== bar) return;
+        if (compact.matches || e.target !== bar) return;
         bar.setPointerCapture(e.pointerId);
         let dx = e.clientX - w.offsetLeft,
           dy = e.clientY - w.offsetTop;
