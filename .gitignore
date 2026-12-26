@@ -106,3 +106,7 @@ dist
 # Zensical build output & cache
 blog/site/
 blog/.cache/
+
+/blog/docs/catalog.json
+/blog/docs/feed.xml
+/blog/docs/javascripts/theme.js

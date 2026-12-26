@@ -1,0 +1,51 @@
+@media screen {
+  :root {
+    --bg: #fff9ec;
+    --bg-panel: #fffdf6;
+    --bg-panel-2: #efe6ff;
+    --border: #302945;
+    --accent: #6137b4;
+    --text: #19162b;
+    --text-dim: #514968;
+  }
+  :root[data-theme="dark"] {
+    --bg: #28243e;
+    --bg-panel: #191729;
+    --bg-panel-2: #473a6c;
+    --border: #827799;
+    --accent: #ceff86;
+    --text: #fff9ec;
+    --text-dim: #d6ccee;
+  }
+  body {
+    background: #62617b url(/img/DSCF0604.jpg) center/cover fixed;
+  }
+  [data-theme="dark"] body {
+    background-blend-mode: multiply;
+  }
+  .bg-grid {
+    display: none;
+  }
+  .nav::before,
+  .nav-links.open,
+  .footer {
+    background: var(--bg);
+  }
+  .resume {
+    background: var(--bg);
+    border: 3px solid #19162b;
+    border-radius: 12px;
+    box-shadow: 5px 5px #19162b;
+    margin-block: 32px;
+    padding: 0 clamp(14px, 4vw, 48px);
+  }
+  .resume .cmd {
+    background: var(--bg-panel-2);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .resume .panel {
+    box-shadow: none;
+  }
+}

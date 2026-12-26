@@ -1,12 +1,16 @@
 # nidish — portfolio + blog
 
-Terminal-themed personal site, dark with a blue accent. Live at
+Desktop portfolio with a terminal, photo wallpapers and light and dark themes. Site URL
 <https://portfolio.nidish.xyz/>.
 
 | Path         | What                                         | Serves at |
 | ------------ | -------------------------------------------- | --------- |
 | `portfolio/` | React + Vite + TypeScript app (lucide icons) | `/`       |
 | `blog/`      | [Zensical](https://zensical.org) static blog | `/blog/`  |
+
+The homepage opens the welcome window and terminal. On a phone, choose an app from the dock. The first visit plays a skippable boot animation. Type `reboot` to replay it or `legacy` to open the original React site.
+
+Direct links include `/about/`, `/projects/`, `/experience/`, `/skills/`, `/photos/`, `/recruiter/` and `/resume/`. Vite generates the static app pages from `portfolio/apps.ts`. Edit `portfolio/src/profile.ts` for shared work history and skills.
 
 ## Development
 
@@ -15,11 +19,10 @@ Terminal-themed personal site, dark with a blue accent. Live at
 cd portfolio && npm install && npm run dev
 
 # blog (http://localhost:8000)
-cd blog && pip install zensical && zensical serve
+cd blog && pip install zensical && python3 catalog.py && zensical serve
 ```
 
-Blog posts are Markdown files in `blog/docs/posts/` — add the new post to the
-`nav` list in `blog/zensical.toml` and link it from `blog/docs/index.md`.
+Write public posts in `blog/docs/posts/<slug>.md` with a level-one title and the date and category format in `hello-world.md`. Run `python3 blog/catalog.py` after edits during local development. Deployment regenerates the explorer, terminal index and RSS automatically. The index includes full Markdown, so keep drafts outside this directory. Add a link in `blog/docs/index.md` for readers without JavaScript.
 
 ## Build
 
